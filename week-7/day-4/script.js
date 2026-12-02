@@ -1,0 +1,28 @@
+// Week 7 Day 4: Cards for my list (Tailwind)
+// First: copy ALL your code from week-7/day-1-your-turn/script.js
+// and paste it at the bottom of this file, under these steps.
+// The Stuck? boxes are on the Moodle page.
+
+// Step 1: one card per result
+//   - Make a function called makeCard that takes item.
+//   - Inside it: make name (books: item.title, actors: item.person.name).
+//   - Make a div called card with the classes: bg-white rounded-xl shadow p-4
+//   - Picture, only if it exists (see the table on Moodle). Classes:
+//       w-full h-64 object-cover rounded-lg mb-3
+//   - The name in an h2. Classes: text-lg font-semibold
+//   - The info line in a p. Classes: text-sm text-slate-500
+//   - Move your ★ Add button code from search() into makeCard. Classes:
+//       mt-3 text-sm border rounded-full px-3 py-1 hover:bg-amber-100
+//   - Put the h2, p and button inside card. Last line: return card.
+//   - In search(), replace everything inside your forEach with:
+//       results.appendChild(makeCard(item));
+
+// Step 2: a grid (in index.html, not here)
+//   - Give <div id="results"> the classes: grid gap-4 sm:grid-cols-2 lg:grid-cols-3
+
+// Step 3: on my list = gold ring
+//   - In makeCard, right after the card's classes:
+//       if myList includes name, card.classList.add("ring-2", "ring-amber-400")
+//   - In the ★ Add click, after addToList(name), add the same two classes.
+//   - In showList(), delete the Bootstrap className line.
+

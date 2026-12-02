@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 7 Day 4: Cards for My List</title>
+  <!-- Tailwind, in one line. No Bootstrap on this page: the two don't mix. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+</head>
+<body class="bg-amber-50 text-slate-800">
+  <main class="max-w-5xl mx-auto p-6">
+    <!-- Change this title to "My Reading List" or "My Favorite Actors" -->
+    <h1 class="text-3xl font-bold mb-2">My List</h1>
+    <p><a href="../../index.html" class="underline">← All practice days</a></p>
+
+    <div class="flex gap-2 my-4">
+      <label for="search-box" class="sr-only">Search</label>
+      <input id="search-box" type="text" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 bg-white">
+      <button id="search-btn" class="bg-slate-800 text-white font-semibold rounded-lg px-4 py-2">Search</button>
+    </div>
+
+    <section class="bg-white rounded-xl shadow p-4 mb-6">
+      <h2 class="text-lg font-semibold mb-2">★ My list</h2>
+      <ul id="my-list" class="text-sm space-y-1 mb-2"></ul>
+      <button id="clear-btn" class="text-xs underline text-slate-500">Clear my list</button>
+    </section>
+
+    <p id="status" class="font-bold mb-4"></p>
+
+    <!-- Step 2: the grid classes go here -->
+    <div id="results"></div>
+
+    <p class="text-sm mt-6">Books from <a href="https://openlibrary.org/developers/api" class="underline">Open Library</a>. Actors from <a href="https://www.tvmaze.com/api" class="underline">TVMaze</a>.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
