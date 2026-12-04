@@ -60,9 +60,16 @@ function makeCard(item) {
   const card = document.createElement("li");
   card.className = "bg-white rounded-xl shadow p-4";
 
+  if (myList.includes(name)) {
+    card.classList.add("ring-2", "ring-amber-400");
+  }
+
+
+
+
   if (item.cover_i) {
     const picture = document.createElement("img");
-    picture.src = `https://covers.openlibrary.org/b/id/${item.cover_i}-M.jpg`;
+    picture.src = `https://covers.openlibrary.org/b/id/${item.cover_i}.jpg`;
     picture.alt = name;
     picture.className = "h-64 mx-auto rounded-lg mb-3";
     card.appendChild(picture);
@@ -77,6 +84,7 @@ function makeCard(item) {
   addButton.textContent = "★ Add";
   addButton.addEventListener("click", function () {
     addToList(name);
+    card.classList.add("ring-2", "ring-amber-400");
   });
 
   card.appendChild(title);
