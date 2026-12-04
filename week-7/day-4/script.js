@@ -26,3 +26,73 @@
 //   - In the ★ Add click, after addToList(name), add the same two classes.
 //   - In showList(), delete the Bootstrap className line.
 
+// pasted day 1
+
+// Week 7 Day 2: YOUR list. Same 4 steps as the TV/Movie Journal, your own code.
+// More help and Stuck? boxes are on the Moodle page.
+
+const searchBox = document.getElementById("search-box");
+const searchButton = document.getElementById("search-btn");
+const statusText = document.getElementById("status");
+const results = document.getElementById("results");
+const myListBox = document.getElementById("my-list");
+const clearButton = document.getElementById("clear-btn");
+
+let myList = [];
+
+async function search() {
+  const url = `https://openlibrary.org/search.json?q=${searchBox.value}&limit=10`;
+  const response = await fetch(url);
+  const data = await response.json();
+  const items = data.docs;
+
+  results.textContent = "";
+  items.forEach(function (item) {
+    results.appendChild(makeCard(item));
+  });
+}
+
+searchButton.addEventListener("click", search);
+
+function makeCard(item) {
+  const name = item.title;
+
+  const card = document.createElement("li");
+  card.className = "bg-white rounded-xl shadow p-4";
+  const title = document.createElement("h2");
+  title.className = "text-lg font-semibold ";
+  title.textContent = name;
+
+  const addButton = document.createElement("button");
+  addButton.className = "mt-3 text-sm border rounded-full px-3 py-1";
+  addButton.textContent = "★ Add";
+  addButton.addEventListener("click", function () {
+    addToList(name);
+  });
+
+  card.appendChild(title);
+  card.appendChild(addButton);
+  return card;
+}
+
+function addToList(name) {
+  myList.push(name);
+  localStorage.setItem("mylist", JSON.stringify(myList));
+  showList();
+}
+
+function showList() {
+  myListBox.textContent = "";
+  myList.forEach(function (name) {
+    const row = document.createElement("li");
+    row.className = "list-group-item";
+    row.textContent = `★ ${name}`;
+    myListBox.appendChild(row);
+  });
+}
+
+const saved = localStorage.getItem("myList");
+if (saved) {
+  myList = JSON.parse(saved);
+}
+showList();
